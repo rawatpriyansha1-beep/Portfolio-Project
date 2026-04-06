@@ -14,6 +14,7 @@ const WORDS = ["beautiful UIs", "React applications", "banking platforms", "scal
 
 const SKILLS = [
   { name: "React.js", pct: 95, color: "#61dafb" },
+  { name: "Machine Learning", pct: 85, color: "#fb923c" },
   { name: "Redux", pct: 88, color: "#a78bfa" },
   { name: "JavaScript", pct: 92, color: "#f7df1e" },
   { name: "HTML5 / CSS3", pct: 96, color: "#e34f26" },
@@ -45,6 +46,24 @@ const EXP = [
     desc: "Architected global Redux state, cutting redundant API calls by 25%. Optimised React renders for a 20% performance boost. Built a reusable component library used across modules.",
     tags: ["React.js", "Redux", "Performance", "Component Library"]
   },
+];
+
+
+const RESEARCH = [
+  {
+    title: "Leaf Disease Detection using KNN",
+    venue: "ICTACS 2024 (IEEE)",
+    desc: "Worked in a team of 4, led model development and evaluation. Used SMOTE for data balancing and classified leaves into four categories. Contributed to CNN implementation for improved accuracy.",
+    link: "https://ieeexplore.ieee.org/document/10840461",
+    color: "#a78bfa"
+  },
+  {
+    title: "Automated Detection of Tomato Leaf Diseases Using CNNs",
+    venue: "IEEE Publication",
+    desc: "Led a team of 6; designed and trained a CNN model for tomato leaf disease detection. Handled data preprocessing, model optimization, and performance analysis.",
+    link: "https://ieeexplore.ieee.org/document/10956636",
+    color: "#34d399"
+  }
 ];
 
 const PROJECTS = [
@@ -369,7 +388,7 @@ function Pill({ label, color }) {
 }
 
 // ─── NAV DOT ─────────────────────────────────────────────────────────────────
-const SECS = ["Hero", "Experience", "Projects", "Skills", "Education"];
+const SECS = ["About", "Experience", "Projects", "Skills", "Education", "Research"];
 function NavDot({ label, active, onClick }) {
   return (
     <button data-hover onClick={onClick} style={{ all: "unset", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, padding: "7px 0" }}>
@@ -442,7 +461,7 @@ function SH({ n, title }) {
         }}>{n} /</span>
         <h2 style={{
           fontFamily: "'Unbounded',sans-serif", fontWeight: 900,
-          fontSize: "clamp(2rem,5vw,3.2rem)", letterSpacing: "-0.03em",
+          fontSize: "clamp(1.6rem, 8vw, 3.2rem)", letterSpacing: "-0.03em",
           background: "linear-gradient(135deg,#f0eeff 30%,rgba(167,139,250,0.6))",
           WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           margin: 0, lineHeight: 1.05
@@ -534,6 +553,18 @@ export default function Portfolio() {
         opacity:0.06;transition:opacity 0.4s,transform 0.4s;pointer-events:none;}
 
       @media(max-width:640px){.two-col{grid-template-columns:1fr!important;}}
+      .main-content { padding: 80px 2.5rem 0 2.5rem; }
+      @media(max-width: 768px) {
+        .main-content { padding: 80px 1.25rem 0 1.25rem; }
+        .exp-card { padding: 1.5rem 1.25rem 1.5rem 1.25rem; }
+        nav { justify-content: flex-start !important; }
+        nav::-webkit-scrollbar { display: none; }
+        .project-num { font-size: 2.5rem; right: 1rem; top: 1rem; }
+        .stat-card { padding: 1.25rem 1rem; }
+      }
+      @media(max-width: 400px) {
+        .main-content { padding: 80px 1rem 0 1rem; }
+      }
     `}</style>
 
     <Aurora />
@@ -582,12 +613,12 @@ export default function Portfolio() {
       position: "fixed", top: 0, left: 0, right: 0, height: 65,
       background: "rgba(3,3,9,0.7)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
       borderBottom: "1px solid rgba(255,255,255,0.05)",
-      display: "flex", alignItems: "center", justifyContent: "center", gap: 20, zIndex: 200
+      display: "flex", alignItems: "center", justifyContent: "center", gap: 8, zIndex: 200, padding: "0 15px", overflowX: "auto", overflowY: "hidden", whiteSpace: "nowrap"
     }}>
       {SECS.map(s => (
         <button key={s} data-hover onClick={() => go(s)} style={{
-          all: "unset", cursor: "pointer", fontFamily: "'DM Mono',monospace", fontSize: 11, letterSpacing: "0.12em",
-          textTransform: "uppercase", padding: "8px 16px", borderRadius: 20,
+          all: "unset", cursor: "pointer", fontFamily: "'DM Mono',monospace", fontSize: 14, letterSpacing: "0.1em",
+          textTransform: "uppercase", padding: "10px 10px", borderRadius: 20,
           color: active === s ? "#a78bfa" : "rgba(255,255,255,0.4)",
           background: active === s ? "rgba(167,139,250,0.1)" : "transparent",
           transition: "all 0.3s", fontWeight: active === s ? 500 : 400
@@ -597,10 +628,10 @@ export default function Portfolio() {
       ))}
     </nav>
 
-    <main style={{ maxWidth: 960, margin: "0 auto", padding: "80px 2.5rem 0 2.5rem", position: "relative", zIndex: 10 }}>
+    <main className="main-content" style={{ maxWidth: 960, margin: "0 auto", position: "relative", zIndex: 10 }}>
 
       {/* ══ HERO ══════════════════════════════════════════════════════════════ */}
-      <section ref={el => refs.current["Hero"] = el}
+      <section ref={el => refs.current["About"] = el}
         style={{
           minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center",
           paddingTop: 80, paddingBottom: 60, position: "relative"
@@ -629,7 +660,7 @@ export default function Portfolio() {
         <div className={loaded ? "ld-b" : ""}>
           <h1 style={{
             fontFamily: "'Unbounded',sans-serif", fontWeight: 900, margin: 0,
-            fontSize: "clamp(3.5rem,11vw,9rem)", lineHeight: .9, letterSpacing: "-0.045em"
+            fontSize: "clamp(2.2rem, 14vw, 9rem)", lineHeight: .9, letterSpacing: "-0.045em"
           }}>
             <span className="grad" style={{ display: "block" }}>Priyansha</span>
             <span style={{ color: "#f0eeff", display: "block", marginTop: 8 }}>Rawat</span>
@@ -795,6 +826,7 @@ export default function Portfolio() {
               color: "rgba(80,78,108,1)", textTransform: "uppercase", marginBottom: 28
             }}>Technologies</div>
             {[
+              { cat: "AI & ML", color: "#fb923c", items: ["Machine Learning Algo", "KNN", "CNN", "Data Balancing", "Azure AI"] },
               { cat: "Frontend", color: "#a78bfa", items: ["React.js", "Redux", "React Hooks", "JavaScript", "HTML5", "CSS3", "Axios", "Material UI"] },
               { cat: "Backend & DB", color: "#34d399", items: ["FastAPI", "MongoDB", "PostgreSQL", "SQL"] },
               { cat: "Tools", color: "#38bdf8", items: ["Git", "GitHub", "Postman", "Azure DevOps", "VS Code"] },
@@ -905,7 +937,39 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ══ FOOTER CTA ════════════════════════════════════════════════════════ */}
+      
+      {/* ══ RESEARCH ══════════════════════════════════════════════════════════ */}
+      <section ref={el => refs.current["Research"] = el} style={{ marginBottom: "7rem" }}>
+        <SH n="06" title="Research Work" />
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(350px,1fr))", gap: 20 }}>
+          {RESEARCH.map((r, i) => (
+            <Reveal key={i} delay={i * 0.1}>
+              <TiltCard intensity={8} style={{ height: "100%" }}>
+                <div style={{ padding: "2.25rem", height: "100%", display: "flex", flexDirection: "column" }}>
+                  <div style={{
+                    height: 3, borderRadius: 2, background: `linear-gradient(90deg,${r.color},${r.color}40)`,
+                    width: 52, marginBottom: "1.5rem", boxShadow: `0 0 16px ${r.color}80`
+                  }} />
+                  <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "rgba(80,78,108,1)", textTransform: "uppercase", marginBottom: 12 }}>
+                    {r.venue}
+                  </div>
+                  <h3 style={{ fontFamily: "'Unbounded',sans-serif", fontWeight: 700, fontSize: "1.1rem", color: r.color, marginBottom: 14, lineHeight: 1.4 }}>
+                    {r.title}
+                  </h3>
+                  <p style={{ fontSize: "0.875rem", color: "rgba(128,124,160,1)", lineHeight: 1.8, marginBottom: 24, flex: 1 }}>
+                    {r.desc}
+                  </p>
+                  <MagBtn href={r.link} target="_blank" rel="noreferrer" style={{ width: "fit-content", padding: "10px 24px", fontSize: 12, borderColor: r.color+"50" }}>
+                    View IEEE Paper ↗
+                  </MagBtn>
+                </div>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+{/* ══ FOOTER CTA ════════════════════════════════════════════════════════ */}
       <footer style={{
         borderTop: "1px solid rgba(255,255,255,0.05)",
         paddingTop: "6rem", paddingBottom: "7rem", textAlign: "center", position: "relative", overflow: "hidden"
@@ -936,7 +1000,7 @@ export default function Portfolio() {
             </div>
             <h2 style={{
               fontFamily: "'Unbounded',sans-serif", fontWeight: 900,
-              fontSize: "clamp(2.5rem,7vw,5.5rem)", letterSpacing: "-0.04em", lineHeight: 1, marginBottom: "3rem"
+              fontSize: "clamp(1.8rem, 10vw, 5.5rem)", letterSpacing: "-0.04em", lineHeight: 1, marginBottom: "3rem"
             }}>
               <span className="grad">Open to</span><br />
               <span style={{ color: "#f0eeff" }}>Opportunities.</span>
